@@ -73,10 +73,10 @@ export default function Footer({ onNavigate }: FooterProps) {
             &copy; {new Date().getFullYear()} Axtro Trade. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a href="https://t.me/Axtro_Trade" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-emerald-400 transition-colors" aria-label="Telegram">
+            <a href="https://t.me/Axtrotradeadmin" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-emerald-400 transition-colors" aria-label="Telegram">
               <Send className="w-5 h-5" />
             </a>
-            <a href="https://t.me/Axtro_Trade" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-emerald-400 transition-colors" aria-label="Contact">
+            <a href="https://t.me/Axtrotradeadmin" target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-emerald-400 transition-colors" aria-label="Contact">
               <MessageCircle className="w-5 h-5" />
             </a>
           </div>

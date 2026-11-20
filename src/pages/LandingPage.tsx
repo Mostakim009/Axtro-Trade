@@ -28,7 +28,7 @@ interface LandingPageProps {
   onNavigate: (page: string) => void;
 }
 
-const TELEGRAM_LINK = 'https://t.me/FX_Admin_26';
+const TELEGRAM_LINK = 'https://t.me/Axtrotradeadmin';
 
 export default function LandingPage({ onNavigate }: LandingPageProps) {
   return (
