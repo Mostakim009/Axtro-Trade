@@ -18,8 +18,9 @@ import {
   Sparkles,
   Star,
   CandlestickChart,
+  Layers,
 } from 'lucide-react';
-import { EXNESS_LINK, QUOTEX_LINK, XM_LINK } from '@/lib/supabaseClient';
+import { EXNESS_LINK, XM_LINK, QUOTEX_LINK, BINOLLA_LINK, IQ_OPTION_LINK } from '@/lib/supabaseClient';
 import { Wrench } from 'lucide-react';
 import HighImpactNewsWidget from '@/components/tools/HighImpactNewsWidget';
 import MarketSessionClock from '@/components/tools/MarketSessionClock';
@@ -71,7 +72,7 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
                 <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
                   Cashback Protection
                 </span>
-                {' '}on Exness, XM & Quotex
+                {' '}on Exness, XM, IQ OPtion, Binolla & Quotex
               </h1>
 
               <p className="text-lg sm:text-xl text-slate-300 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -80,38 +81,62 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <a
-                  href={EXNESS_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
-                >
-                  <CandlestickChart className="w-5 h-5" />
-                  Exness
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-                <a
-                  href={XM_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
-                >
-                  <TrendingUp className="w-5 h-5" />
-                  XM
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-                <a
-                  href={QUOTEX_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
-                >
-                  <Activity className="w-5 h-5" />
-                  Quotex
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
+<div className="flex flex-wrap gap-4 mb-8">
+  <a
+    href={EXNESS_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+  >
+    <CandlestickChart className="w-5 h-5" />
+    Exness
+    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+  </a>
+
+  <a
+    href={XM_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+  >
+    <TrendingUp className="w-5 h-5" />
+    XM
+    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+  </a>
+
+  <a
+    href={QUOTEX_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+  >
+    <Activity className="w-5 h-5" />
+    Quotex
+    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+  </a>
+
+  <a
+    href={BINOLLA_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-amber-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+  >
+    <Zap className="w-5 h-5" />
+    Binolla
+    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+  </a>
+
+  <a
+    href={IQ_OPTION_LINK}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-indigo-400 to-indigo-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-indigo-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+  >
+    <Layers className="w-5 h-5" />
+    IQ Option
+    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+  </a>
+</div>
 
               <button
                 onClick={() => onNavigate('register')}
