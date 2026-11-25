@@ -88,7 +88,11 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
     rel="noopener noreferrer"
     className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
   >
-    <CandlestickChart className="w-5 h-5" />
+    <img
+      src="/brokers/exness.png"
+      alt="Exness logo"
+      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+    />
     Exness
     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
   </a>
@@ -99,7 +103,11 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
     rel="noopener noreferrer"
     className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
   >
-    <TrendingUp className="w-5 h-5" />
+    <img
+      src="/brokers/xm.png"
+      alt="XM logo"
+      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+    />
     XM
     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
   </a>
@@ -110,7 +118,11 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
     rel="noopener noreferrer"
     className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
   >
-    <Activity className="w-5 h-5" />
+    <img
+      src="/brokers/quotex.png"
+      alt="Quotex logo"
+      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+    />
     Quotex
     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
   </a>
@@ -121,7 +133,11 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
     rel="noopener noreferrer"
     className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-amber-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
   >
-    <Zap className="w-5 h-5" />
+    <img
+      src="/brokers/binolla.png"
+      alt="Binolla logo"
+      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+    />
     Binolla
     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
   </a>
@@ -132,7 +148,11 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
     rel="noopener noreferrer"
     className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-indigo-400 to-indigo-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-indigo-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
   >
-    <Layers className="w-5 h-5" />
+    <img
+      src="/brokers/iq-option.png"
+      alt="IQ Option logo"
+      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+    />
     IQ Option
     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
   </a>
@@ -146,7 +166,6 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-
             {/* Right: Stats card */}
             <div className="relative">
               <div className="bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-slate-800 p-8 shadow-2xl">
@@ -486,7 +505,7 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
         </div>
       </section>
 
-      {/* ==================================================== */}
+     {/* ==================================================== */}
       {/* FINAL CTA */}
       {/* ==================================================== */}
       <section className="py-20">
@@ -507,33 +526,71 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
                 Open your broker account today and get instant access to VIP signals,
                 premium ICT & SMC indicators, and cashback rewards.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
                 <a
                   href={EXNESS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-emerald-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-emerald-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
                 >
-                  <CandlestickChart className="w-5 h-5" />
-                  Open Exness Account
+                  <img
+                    src="/brokers/exness.png"
+                    alt="Exness logo"
+                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
+                  />
+                  <span>Open Exness Account</span>
                 </a>
                 <a
                   href={XM_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-blue-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-blue-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
                 >
-                  <TrendingUp className="w-5 h-5" />
-                  Open XM Account
+                  <img
+                    src="/brokers/xm.png"
+                    alt="XM logo"
+                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
+                  />
+                  <span>Open XM Account</span>
                 </a>
                 <a
                   href={QUOTEX_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-cyan-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-cyan-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
                 >
-                  <Activity className="w-5 h-5" />
-                  Open Quotex Account
+                  <img
+                    src="/brokers/quotex.png"
+                    alt="Quotex logo"
+                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
+                  />
+                  <span>Open Quotex Account</span>
+                </a>
+                <a
+                  href={BINOLLA_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-amber-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                >
+                  <img
+                    src="/brokers/binolla.png"
+                    alt="Binolla logo"
+                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
+                  />
+                  <span>Open Binolla Account</span>
+                </a>
+                <a
+                  href={IQ_OPTION_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-indigo-400 to-indigo-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-indigo-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                >
+                  <img
+                    src="/brokers/iq-option.png"
+                    alt="IQ Option logo"
+                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
+                  />
+                  <span>Open IQ Option Account</span>
                 </a>
               </div>
               <button
