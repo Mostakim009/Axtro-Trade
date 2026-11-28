@@ -7,6 +7,7 @@ import AuthPage from '@/pages/AuthPage';
 import RegistrationForm from '@/pages/RegistrationForm';
 import UserDashboard from '@/pages/UserDashboard';
 import AdminDashboard from '@/pages/AdminDashboard';
+import { Analytics } from "@vercel/analytics/react";
 
 function AppContent() {
   const { loading } = useAuthContext();
@@ -61,6 +62,7 @@ function AppContent() {
       <Navbar currentPage={page} onNavigate={handleNavigate} />
       <main>{renderPage()}</main>
       {showFooter && <Footer onNavigate={handleNavigate} />}
+      <Analytics />
     </div>
   );
 }
