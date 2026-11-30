@@ -24,6 +24,9 @@ import { EXNESS_LINK, XM_LINK, QUOTEX_LINK, BINOLLA_LINK, IQ_OPTION_LINK } from 
 import { Wrench } from 'lucide-react';
 import HighImpactNewsWidget from '@/components/tools/HighImpactNewsWidget';
 import MarketSessionClock from '@/components/tools/MarketSessionClock';
+import { BrokersSection } from '../components/BrokersSection';
+import LiveSection from '@/components/LiveSection';
+
 
 interface LandingPageProps {
   onNavigate: (page: string) => void;
@@ -31,7 +34,10 @@ interface LandingPageProps {
 
 const TELEGRAM_LINK = 'https://t.me/Axtrotradeadmin';
 
+
 export default function LandingPage({ onNavigate }: LandingPageProps) {
+  
+  
   return (
     <div className="bg-slate-950">
       {/* ==================================================== */}
@@ -233,6 +239,37 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
           </div>
         </div>
       </section>
+      
+      <LiveSection />
+
+    <section
+  id="axtro-3d-walkthrough"
+  className="w-full max-w-6xl mx-auto px-4 py-12"
+>
+  <div className="mb-5 text-center">
+    <h2 className="text-2xl md:text-3xl font-bold text-white">
+      Axtro Trade: ব্রোকার বাছাই থেকে লগইন পর্যন্ত
+    </h2>
+    <p className="text-slate-400 text-sm md:text-base mt-1">
+      ধাপ অনুযায়ী এগিয়ে যান।
+    </p>
+  </div>
+
+  <div className="w-full rounded-2xl overflow-hidden border border-cyan-500/20 bg-[#070b14] shadow-[0_0_50px_rgba(6,182,212,0.12)]">
+    <iframe
+      src="/walkthrough.html"
+      title="Axtro Trade 3D Step-by-Step Guide"
+      className="w-full h-[780px] md:h-[720px] border-0 block"
+      loading="eager"
+    />
+  </div>
+</section>
+
+
+
+
+
+
 
       {/* ==================================================== */}
       {/* KEY BENEFITS SECTION */}
@@ -437,6 +474,20 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
           </div>
         </div>
       </section>
+      
+
+      {/* BROKERS SECTION */}
+      <BrokersSection
+        onNavigate={onNavigate}
+        links={{
+          EXNESS_LINK,
+          XM_LINK,
+          QUOTEX_LINK,
+          BINOLLA_LINK,
+          IQ_OPTION_LINK,
+        }}
+      />
+
 
       {/* ==================================================== */}
       {/* TRADER'S USEFUL TOOLS & CALCULATORS */}

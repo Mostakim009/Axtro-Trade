@@ -8,6 +8,8 @@ import RegistrationForm from '@/pages/RegistrationForm';
 import UserDashboard from '@/pages/UserDashboard';
 import AdminDashboard from '@/pages/AdminDashboard';
 import { Analytics } from "@vercel/analytics/react";
+import LiveBanner from '@/components/LiveBanner';
+
 
 function AppContent() {
   const { loading } = useAuthContext();
@@ -56,9 +58,10 @@ function AppContent() {
         return <LandingPage onNavigate={handleNavigate} />;
     }
   };
-
-  return (
+   
+  return ( 
     <div className="min-h-screen bg-slate-950">
+      <LiveBanner />
       <Navbar currentPage={page} onNavigate={handleNavigate} />
       <main>{renderPage()}</main>
       {showFooter && <Footer onNavigate={handleNavigate} />}

@@ -27,6 +27,7 @@ const SESSION_KEY = 'tbm_admin_unlocked';
 import { useAuthContext } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabaseClient';
 import type { Profile, WithdrawRequest } from '@/lib/types';
+import LiveControlCard from '@/components/LiveControlCard';
 
 interface AdminDashboardProps {
   onNavigate: (page: string) => void;
@@ -377,6 +378,14 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               <p className="text-slate-400 text-sm">Axtro Trade — Manage user submissions &amp; cashback</p>
             </div>
           </div>
+
+        <div className="mb-8">
+          <LiveControlCard />
+        </div>
+
+
+
+
           <button
             onClick={handleLock}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700 text-slate-400 hover:text-white hover:border-slate-600 transition-all text-sm font-medium shrink-0"

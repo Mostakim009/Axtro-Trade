@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { TrendingUp, Menu, X, LayoutDashboard, LogOut, ShieldCheck } from 'lucide-react';
+import { Menu, X, LayoutDashboard, LogOut, ShieldCheck,  } from 'lucide-react';
 import { useAuthContext } from '@/hooks/useAuth';
-import { EXNESS_LINK, QUOTEX_LINK, XM_LINK } from '@/lib/supabaseClient';
+import { EXNESS_LINK, XM_LINK, QUOTEX_LINK,} from '@/lib/supabaseClient';
+
+
 
 interface NavbarProps {
   currentPage: string;
@@ -11,7 +13,7 @@ interface NavbarProps {
 export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
   const { user, isAdmin, signOut } = useAuthContext();
   const [mobileOpen, setMobileOpen] = useState(false);
-
+  
   const handleNav = (page: string) => {
     // If on home page and navigating to an anchor, scroll smoothly
     if (page.startsWith('#')) {
@@ -27,11 +29,17 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
   };
 
   const navLinks = [
-    { label: 'Home', page: 'home' },
-    { label: 'Features', page: '#features' },
-    { label: 'Tools', page: '#tools' },
-    { label: 'How It Works', page: '#how-it-works' },
-  ];
+  { label: 'Home', page: 'home' },
+  { label: 'Features', page: '#features' },
+  { label: 'Brokers', page: '#brokers' },
+  { label: 'Tools', page: '#tools' },
+  { label: 'How It Works', page: '#how-it-works' },
+];
+
+
+
+
+
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-lg border-b border-slate-800">
@@ -67,6 +75,11 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 {link.label}
               </button>
             ))}
+
+            
+
+
+
             {user ? (
               <div className="flex items-center gap-4">
                 <button
