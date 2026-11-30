@@ -336,20 +336,18 @@ export default function UserDashboard({ onNavigate }: UserDashboardProps) {
                   </div>
                 </div>
 
-                {/* Withdraw button */}
-                {profile.cashback_balance >= 1 && (
-                  <button
-                    onClick={() => {
-                      setShowWithdrawForm(!showWithdrawForm);
-                      setWithdrawError(null);
-                      setWithdrawSuccess(null);
-                    }}
-                    className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-sm font-semibold hover:bg-amber-500/25 transition-all"
-                  >
-                    <ArrowDownToLine className="w-4 h-4" />
-                    Withdraw Cashback
-                  </button>
-                )}
+                {/* Withdraw button - সবসময় দেখাবে */}
+                <button
+                  onClick={() => {
+                    setShowWithdrawForm(!showWithdrawForm);
+                    setWithdrawError(null);
+                    setWithdrawSuccess(null);
+                  }}
+                  className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-sm font-semibold hover:bg-amber-500/25 transition-all"
+                >
+                  <ArrowDownToLine className="w-4 h-4" />
+                  Withdraw Cashback
+                </button>
 
                 {/* Withdraw form */}
                 {showWithdrawForm && (
@@ -367,17 +365,17 @@ export default function UserDashboard({ onNavigate }: UserDashboardProps) {
                         <input
                           type="number"
                           step="0.01"
-                          min="1"
-                          max={profile.cashback_balance}
+                          min="8"
+                          max={profile.cashback_balance >= 8 ? profile.cashback_balance : undefined}
                           required
                           autoFocus
                           value={withdrawAmount}
                           onChange={(e) => setWithdrawAmount(e.target.value)}
-                          placeholder="0.00"
+                          placeholder="8.00"
                           className="w-full pl-7 pr-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-all"
                         />
                       </div>
-                      <p className="text-slate-500 text-xs mt-1">Minimum: $1.00 · Available: ${profile.cashback_balance.toFixed(2)}</p>
+                      <p className="text-slate-500 text-xs mt-1">Minimum: $8.00 · Available: ${profile.cashback_balance.toFixed(2)}</p>
                     </div>
                     <div>
                       <label className="block text-slate-400 text-xs mb-1">Binance Pay ID</label>
@@ -393,11 +391,11 @@ export default function UserDashboard({ onNavigate }: UserDashboardProps) {
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        disabled={withdrawLoading}
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-semibold hover:bg-amber-500/30 transition-all disabled:opacity-50"
+                        disabled={withdrawLoading || profile.cashback_balance < 8}
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-semibold hover:bg-amber-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {withdrawLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                        Submit Request
+                        {profile.cashback_balance < 8 ? 'Minimum $8.00 Required' : 'Submit Request'}
                       </button>
                       <button
                         type="button"
