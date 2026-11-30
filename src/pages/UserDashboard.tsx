@@ -332,7 +332,7 @@ export default function UserDashboard({ onNavigate }: UserDashboardProps) {
                 <div className="mt-4 pt-4 border-t border-slate-800">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-slate-400 text-xs">Available Balance</span>
-                    <span className="text-emerald-400 text-xs font-semibold">Min withdraw: $1.00</span>
+                    <span className="text-emerald-400 text-xs font-semibold">Min withdraw: $8.00</span>
                   </div>
                 </div>
 
