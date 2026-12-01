@@ -1,37 +1,48 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Link2, Save } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient'; // আপনার supabase client path অনুযায়ী ঠিক করে নেবেন
+import { AlertCircle, Check, Link2, Save } from 'lucide-react';
+import { createClient } from '@supabase/supabase-js';
 import type { SocialLinksData } from './ConnectWithUsSection';
 
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY) as string;
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+const INITIAL_LINKS: SocialLinksData = {
+  telegram_url: 'https://t.me/FX_Admin_26',
+  youtube_url: 'https://www.youtube.com/@TradingByMostakim',
+  facebook_url: 'https://facebook.com',
+  tiktok_url: 'https://www.tiktok.com/@TradingByMostakim',
+  instagram_url: 'https://instagram.com',
+  telegram_vip_url: 'https://t.me/FX_Admin_26',
+};
+
 export const AdminSocialLinksManager: React.FC = () => {
-  const [form, setForm] = useState<SocialLinksData>({
-    telegram_url: 'https://t.me/FX_Admin_26',
-    youtube_url: 'https://www.youtube.com/@TradingByMostakim',
-    facebook_url: 'https://facebook.com',
-    tiktok_url: 'https://www.tiktok.com/@TradingByMostakim',
-    instagram_url: 'https://instagram.com',
-    telegram_vip_url: 'https://t.me/FX_Admin_26',
-  });
+  const [form, setForm] = useState<SocialLinksData>(INITIAL_LINKS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchCurrentLinks = async () => {
+      setErrorMsg(null);
       const { data, error } = await supabase
         .from('site_links')
         .select('*')
         .eq('id', 'default')
-        .single();
+        .maybeSingle();
 
-      if (!error && data) {
+      if (error) {
+        setErrorMsg(`Failed to load links: ${error.message}`);
+      } else if (data) {
         setForm({
-          telegram_url: data.telegram_url || '',
-          youtube_url: data.youtube_url || '',
-          facebook_url: data.facebook_url || '',
-          tiktok_url: data.tiktok_url || '',
-          instagram_url: data.instagram_url || '',
-          telegram_vip_url: data.telegram_vip_url || '',
+          telegram_url: data.telegram_url || INITIAL_LINKS.telegram_url,
+          youtube_url: data.youtube_url || INITIAL_LINKS.youtube_url,
+          facebook_url: data.facebook_url || INITIAL_LINKS.facebook_url,
+          tiktok_url: data.tiktok_url || INITIAL_LINKS.tiktok_url,
+          instagram_url: data.instagram_url || INITIAL_LINKS.instagram_url,
+          telegram_vip_url: data.telegram_vip_url || INITIAL_LINKS.telegram_vip_url,
         });
       }
       setLoading(false);
@@ -44,20 +55,32 @@ export const AdminSocialLinksManager: React.FC = () => {
     e.preventDefault();
     setSaving(true);
     setSavedNotice(false);
+    setErrorMsg(null);
+
+    const payload = {
+      id: 'default',
+      telegram_url: form.telegram_url.trim(),
+      youtube_url: form.youtube_url.trim(),
+      facebook_url: form.facebook_url.trim(),
+      tiktok_url: form.tiktok_url.trim(),
+      instagram_url: form.instagram_url.trim(),
+      telegram_vip_url: form.telegram_vip_url.trim(),
+      updated_at: new Date().toISOString(),
+    };
 
     const { error } = await supabase
       .from('site_links')
-      .upsert({
-        id: 'default',
-        ...form,
-        updated_at: new Date().toISOString(),
-      });
+      .upsert(payload, { onConflict: 'id' });
 
     setSaving(false);
-    if (!error) {
-      setSavedNotice(true);
-      setTimeout(() => setSavedNotice(false), 3000);
+
+    if (error) {
+      setErrorMsg(`Save failed: ${error.message}`);
+      return;
     }
+
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 3000);
   };
 
   const fields: { key: keyof SocialLinksData; label: string; placeholder: string }[] = [
@@ -96,6 +119,13 @@ export const AdminSocialLinksManager: React.FC = () => {
           </span>
         )}
       </div>
+
+      {errorMsg && (
+        <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-300">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {fields.map((field) => (
