@@ -20,6 +20,7 @@ import {
   LogOut,
   ArrowDownToLine,
   History,
+  Link2,
 } from 'lucide-react';
 
 const ADMIN_PASSWORD = 'mostakim123';
@@ -28,6 +29,7 @@ import { useAuthContext } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabaseClient';
 import type { Profile, WithdrawRequest } from '@/lib/types';
 import LiveControlCard from '@/components/LiveControlCard';
+import { AdminSocialLinksManager } from '../components/AdminSocialLinksManager';
 
 interface AdminDashboardProps {
   onNavigate: (page: string) => void;
@@ -53,7 +55,7 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
   // Withdrawal management state
   const [withdrawals, setWithdrawals] = useState<WithdrawRequest[]>([]);
   const [withdrawalUsers, setWithdrawalUsers] = useState<Record<string, Profile>>({});
-  const [activeTab, setActiveTab] = useState<'users' | 'withdrawals'>('users');
+  const [activeTab, setActiveTab] = useState<'users' | 'withdrawals' | 'social_links'>('users');
   const [processingWdId, setProcessingWdId] = useState<string | null>(null);
 
   const fetchProfiles = async () => {
@@ -470,7 +472,23 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
               </span>
             )}
           </button>
+          
+          <button
+            type="button"
+            onClick={() => setActiveTab('social_links')}
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl border font-medium text-sm transition-all ${
+              activeTab === 'social_links'
+                ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                : 'bg-slate-900/50 border-slate-700 text-slate-400 hover:border-slate-600'
+            }`}
+          >
+            <Link2 className="w-4 h-4" />
+            Social Links
+          </button>
+
+
         </div>
+        {activeTab === 'social_links' && <AdminSocialLinksManager />}
 
         {/* Users Tab */}
         {activeTab === 'users' && (

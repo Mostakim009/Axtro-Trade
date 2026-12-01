@@ -26,6 +26,7 @@ import HighImpactNewsWidget from '@/components/tools/HighImpactNewsWidget';
 import MarketSessionClock from '@/components/tools/MarketSessionClock';
 import { BrokersSection } from '../components/BrokersSection';
 import LiveSection from '@/components/LiveSection';
+import { ConnectWithUsSection } from '../components/ConnectWithUsSection';
 
 
 interface LandingPageProps {
@@ -87,90 +88,111 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
               </p>
 
               {/* CTA Buttons */}
-<div className="flex flex-wrap gap-4 mb-8">
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6 w-full max-w-[270px] sm:max-w-3xl mx-auto lg:mx-0">
+  {/* Exness */}
   <a
     href={EXNESS_LINK}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+    className="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400 hover:shadow-[0_0_28px_-2px_rgba(251,191,36,0.45),inset_0_0_16px_rgba(251,191,36,0.12)] p-5 transition-all duration-200 shadow-lg flex flex-col items-center text-center gap-2.5"
   >
     <img
       src="/brokers/exness.png"
       alt="Exness logo"
-      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+      className="w-10 h-10 object-contain rounded-lg shrink-0"
     />
-    Exness
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    <span className="text-base sm:text-lg font-bold text-white">Exness</span>
+    <div className="mt-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950/90 border border-amber-400/40 text-xs font-bold text-amber-300 transition-all duration-200 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:border-amber-300 group-hover:shadow-[0_6px_16px_-2px_rgba(251,191,36,0.55)]">
+      <span>Sign Up Now</span>
+      <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:text-slate-950 group-hover:translate-x-0.5 transition-all" />
+    </div>
   </a>
 
+  {/* XM */}
   <a
     href={XM_LINK}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+    className="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400 hover:shadow-[0_0_28px_-2px_rgba(52,211,153,0.45),inset_0_0_16px_rgba(52,211,153,0.12)] p-5 transition-all duration-200 shadow-lg flex flex-col items-center text-center gap-2.5"
   >
     <img
       src="/brokers/xm.png"
       alt="XM logo"
-      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+      className="w-10 h-10 object-contain rounded-lg shrink-0"
     />
-    XM
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    <span className="text-base sm:text-lg font-bold text-white">XM</span>
+    <div className="mt-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950/90 border border-emerald-400/40 text-xs font-bold text-emerald-300 transition-all duration-200 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] group-hover:bg-emerald-400 group-hover:text-slate-950 group-hover:border-emerald-300 group-hover:shadow-[0_6px_16px_-2px_rgba(52,211,153,0.55)]">
+      <span>Sign Up Now</span>
+      <ArrowRight className="w-3.5 h-3.5 text-emerald-300 group-hover:text-slate-950 group-hover:translate-x-0.5 transition-all" />
+    </div>
   </a>
 
+  {/* Quotex */}
   <a
     href={QUOTEX_LINK}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+    className="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400 hover:shadow-[0_0_28px_-2px_rgba(251,191,36,0.45),inset_0_0_16px_rgba(251,191,36,0.12)] p-5 transition-all duration-200 shadow-lg flex flex-col items-center text-center gap-2.5"
   >
     <img
       src="/brokers/quotex.png"
       alt="Quotex logo"
-      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+      className="w-10 h-10 object-contain rounded-lg shrink-0"
     />
-    Quotex
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    <span className="text-base sm:text-lg font-bold text-white">Quotex</span>
+    <div className="mt-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950/90 border border-amber-400/40 text-xs font-bold text-amber-300 transition-all duration-200 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:border-amber-300 group-hover:shadow-[0_6px_16px_-2px_rgba(251,191,36,0.55)]">
+      <span>Sign Up Now</span>
+      <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:text-slate-950 group-hover:translate-x-0.5 transition-all" />
+    </div>
   </a>
 
+  {/* Binolla */}
   <a
     href={BINOLLA_LINK}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-amber-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+    className="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-400 hover:shadow-[0_0_28px_-2px_rgba(251,191,36,0.45),inset_0_0_16px_rgba(251,191,36,0.12)] p-5 transition-all duration-200 shadow-lg flex flex-col items-center text-center gap-2.5"
   >
     <img
       src="/brokers/binolla.png"
       alt="Binolla logo"
-      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+      className="w-10 h-10 object-contain rounded-lg shrink-0"
     />
-    Binolla
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    <span className="text-base sm:text-lg font-bold text-white">Binolla</span>
+    <div className="mt-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950/90 border border-amber-400/40 text-xs font-bold text-amber-300 transition-all duration-200 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:border-amber-300 group-hover:shadow-[0_6px_16px_-2px_rgba(251,191,36,0.55)]">
+      <span>Sign Up Now</span>
+      <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:text-slate-950 group-hover:translate-x-0.5 transition-all" />
+    </div>
   </a>
 
+  {/* IQ Option */}
   <a
     href={IQ_OPTION_LINK}
     target="_blank"
     rel="noopener noreferrer"
-    className="group relative px-6 py-4 rounded-xl bg-gradient-to-r from-indigo-400 to-indigo-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-indigo-500/30 transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2"
+    className="group rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-400 hover:shadow-[0_0_28px_-2px_rgba(52,211,153,0.45),inset_0_0_16px_rgba(52,211,153,0.12)] p-5 transition-all duration-200 shadow-lg flex flex-col items-center text-center gap-2.5"
   >
     <img
       src="/brokers/iq-option.png"
       alt="IQ Option logo"
-      className="w-5 h-5 object-contain rounded-full mix-blend-multiply shrink-0"
+      className="w-10 h-10 object-contain rounded-lg shrink-0"
     />
-    IQ Option
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+    <span className="text-base sm:text-lg font-bold text-white">IQ Option</span>
+    <div className="mt-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-950/90 border border-emerald-400/40 text-xs font-bold text-emerald-300 transition-all duration-200 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] group-hover:bg-emerald-400 group-hover:text-slate-950 group-hover:border-emerald-300 group-hover:shadow-[0_6px_16px_-2px_rgba(52,211,153,0.55)]">
+      <span>Sign Up Now</span>
+      <ArrowRight className="w-3.5 h-3.5 text-emerald-300 group-hover:text-slate-950 group-hover:translate-x-0.5 transition-all" />
+    </div>
   </a>
 </div>
 
-              <button
-                onClick={() => onNavigate('register')}
-                className="text-slate-400 hover:text-emerald-400 transition-colors text-sm font-medium flex items-center gap-2 mx-auto lg:mx-0"
-              >
-                Already opened an account? Submit your details here
-                <ArrowRight className="w-4 h-4" />
-              </button>
+<button
+  type="button"
+  onClick={() => onNavigate('register')}
+  className="text-slate-400 hover:text-amber-300 transition-colors text-sm font-medium flex items-center gap-2 mx-auto lg:mx-0"
+>
+  Already opened an account? Submit your details here
+  <ArrowRight className="w-4 h-4" />
+</button>
             </div>
             {/* Right: Stats card */}
             <div className="relative">
@@ -514,139 +536,166 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
         </div>
       </section>
 
-      {/* ==================================================== */}
-      {/* TELEGRAM SUPPORT CTA */}
-      {/* ==================================================== */}
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 rounded-3xl border border-slate-800 p-10 sm:p-14 overflow-hidden">
-            {/* Glow effects */}
-            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl" />
-
-            <div className="relative text-center">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-emerald-400/20 border border-cyan-500/20 flex items-center justify-center mx-auto mb-6">
-                <Send className="w-10 h-10 text-cyan-400" />
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Need Help? Message Us on Telegram
-              </h2>
-              <p className="text-slate-400 text-lg mb-8 max-w-xl mx-auto">
-                Have questions about opening your account, getting cashback, or accessing
-                our indicators? Our team is ready to help you on Telegram.
-              </p>
-
-              <a
-                href={TELEGRAM_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold text-base hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 hover:scale-[1.02]"
-              >
-                <MessageCircle className="w-5 h-5" />
-                Chat with us on Telegram
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-
-              <p className="text-slate-500 text-sm mt-4">
-                Response time: usually within a few minutes
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ConnectWithUsSection />
 
      {/* ==================================================== */}
       {/* FINAL CTA */}
       {/* ==================================================== */}
       <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl border border-slate-800 p-10 sm:p-14 text-center overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-emerald-500/10 blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-cyan-500/10 blur-3xl" />
-            <div className="relative">
-              <div className="flex items-center justify-center gap-1 mb-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-3xl bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border border-amber-400/25 p-8 sm:p-12 lg:p-14 text-center overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85),0_0_45px_-12px_rgba(245,158,11,0.18)]">
+            {/* 3D Ambient Glow */}
+            <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-amber-400/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 right-10 w-72 h-44 rounded-full bg-emerald-400/10 blur-3xl" />
+
+            <div className="relative z-10">
+              <div className="flex items-center justify-center gap-1 mb-4 drop-shadow-[0_2px_10px_rgba(251,191,36,0.35)]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-5 h-5 text-amber-400 fill-amber-400" />
                 ))}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
                 Ready to Start Trading?
               </h2>
-              <p className="text-slate-400 text-lg mb-8 max-w-xl mx-auto">
+
+              <p className="text-slate-300/90 text-base sm:text-lg mb-9 max-w-xl mx-auto leading-relaxed">
                 Open your broker account today and get instant access to VIP signals,
-                premium ICT & SMC indicators, and cashback rewards.
+                premium ICT &amp; SMC indicators, and cashback rewards.
               </p>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
+
+              {/* Balanced 3D Broker Cards */}
+              <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+                {/* Exness */}
                 <a
                   href={EXNESS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-emerald-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                  className="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-slate-700/80 hover:border-amber-400/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_18px_35px_-5px_rgba(245,158,11,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-between gap-3"
                 >
-                  <img
-                    src="/brokers/exness.png"
-                    alt="Exness logo"
-                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
-                  />
-                  <span>Open Exness Account</span>
+                  <div className="flex items-center gap-3 text-left">
+                    <img
+                      src="/brokers/exness.png"
+                      alt="Exness logo"
+                      className="w-10 h-10 object-contain rounded-lg mix-blend-lighten shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-white leading-snug">
+                        Open Exness Account
+                      </div>
+                      <div className="text-[11px] text-amber-300/90 font-medium leading-tight mt-0.5">
+                        Instant Cashback
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-amber-400 shrink-0 group-hover:translate-x-1 transition-transform" />
                 </a>
+
+                {/* XM */}
                 <a
                   href={XM_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-blue-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                  className="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-slate-700/80 hover:border-emerald-400/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_18px_35px_-5px_rgba(16,185,129,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-between gap-3"
                 >
-                  <img
-                    src="/brokers/xm.png"
-                    alt="XM logo"
-                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
-                  />
-                  <span>Open XM Account</span>
+                  <div className="flex items-center gap-3 text-left">
+                    <img
+                      src="/brokers/xm.png"
+                      alt="XM logo"
+                      className="w-10 h-10 object-contain rounded-lg mix-blend-lighten shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-white leading-snug">
+                        Open XM Account
+                      </div>
+                      <div className="text-[11px] text-emerald-300/90 font-medium leading-tight mt-0.5">
+                        Low Spread Rebate
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-emerald-400 shrink-0 group-hover:translate-x-1 transition-transform" />
                 </a>
+
+                {/* Quotex */}
                 <a
                   href={QUOTEX_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-cyan-400 to-cyan-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-cyan-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                  className="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-slate-700/80 hover:border-amber-400/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_18px_35px_-5px_rgba(245,158,11,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-between gap-3"
                 >
-                  <img
-                    src="/brokers/quotex.png"
-                    alt="Quotex logo"
-                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
-                  />
-                  <span>Open Quotex Account</span>
+                  <div className="flex items-center gap-3 text-left">
+                    <img
+                      src="/brokers/quotex.png"
+                      alt="Quotex logo"
+                      className="w-10 h-10 object-contain rounded-lg mix-blend-lighten shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-white leading-snug">
+                        Open Quotex Account
+                      </div>
+                      <div className="text-[11px] text-amber-300/90 font-medium leading-tight mt-0.5">
+                        VIP Signals Access
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-amber-400 shrink-0 group-hover:translate-x-1 transition-transform" />
                 </a>
+
+                {/* Binolla */}
                 <a
                   href={BINOLLA_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-amber-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                  className="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-slate-700/80 hover:border-amber-400/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_18px_35px_-5px_rgba(245,158,11,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-between gap-3"
                 >
-                  <img
-                    src="/brokers/binolla.png"
-                    alt="Binolla logo"
-                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
-                  />
-                  <span>Open Binolla Account</span>
+                  <div className="flex items-center gap-3 text-left">
+                    <img
+                      src="/brokers/binolla.png"
+                      alt="Binolla logo"
+                      className="w-10 h-10 object-contain rounded-lg mix-blend-lighten shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-white leading-snug">
+                        Open Binolla Account
+                      </div>
+                      <div className="text-[11px] text-amber-300/90 font-medium leading-tight mt-0.5">
+                        Partner Rebate
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-amber-400 shrink-0 group-hover:translate-x-1 transition-transform" />
                 </a>
+
+                {/* IQ Option */}
                 <a
                   href={IQ_OPTION_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-xl bg-gradient-to-r from-indigo-400 to-indigo-500 text-slate-950 font-bold hover:shadow-2xl hover:shadow-indigo-500/30 transition-all hover:scale-[1.02] flex items-center justify-center gap-2.5"
+                  className="group w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] rounded-2xl bg-gradient-to-b from-slate-800/90 to-slate-950 border border-slate-700/80 hover:border-emerald-400/70 px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_18px_35px_-5px_rgba(16,185,129,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] flex items-center justify-between gap-3"
                 >
-                  <img
-                    src="/brokers/iq-option.png"
-                    alt="IQ Option logo"
-                    className="w-6 h-6 object-contain rounded-full mix-blend-multiply shrink-0"
-                  />
-                  <span>Open IQ Option Account</span>
+                  <div className="flex items-center gap-3 text-left">
+                    <img
+                      src="/brokers/iq-option.png"
+                      alt="IQ Option logo"
+                      className="w-10 h-10 object-contain rounded-lg mix-blend-lighten shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-white leading-snug">
+                        Open IQ Option Account
+                      </div>
+                      <div className="text-[11px] text-emerald-300/90 font-medium leading-tight mt-0.5">
+                        Verified IB Rewards
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-emerald-400 shrink-0 group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
+
               <button
+                type="button"
                 onClick={() => onNavigate('register')}
-                className="mt-6 text-emerald-400 hover:text-emerald-300 transition-colors text-sm font-medium inline-flex items-center gap-1"
+                className="mt-7 text-amber-300/90 hover:text-amber-300 transition-colors text-sm font-medium inline-flex items-center gap-1.5"
               >
                 Already have a broker account? Register here
                 <ArrowRight className="w-4 h-4" />

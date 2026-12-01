@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  TrendingUp,
   Mail,
   Lock,
   LogIn,
@@ -150,11 +149,15 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
 
         <div className="bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-slate-800 p-8 shadow-2xl">
           {/* Logo */}
-          <div className="flex items-center gap-2 mb-8 justify-center">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-slate-950" strokeWidth={2.5} />
+          <div className="flex items-center gap-3 mb-8 justify-center">
+            <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700/80 overflow-hidden shadow-md shrink-0">
+              <img
+                src="/favicon.png"
+                alt="Axtro Trade Logo"
+                className="w-full h-full object-cover rounded-2xl"
+              />
             </div>
-            <span className="text-white font-bold text-xl">
+            <span className="text-white font-extrabold text-xl tracking-tight">
               Axtro <span className="text-emerald-400">Trade</span>
             </span>
           </div>
@@ -265,7 +268,7 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950 font-bold flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-emerald-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-b from-emerald-300 via-emerald-400 to-teal-500 text-slate-950 font-extrabold tracking-tight flex items-center justify-center gap-2 shadow-[0_8px_22px_-4px_rgba(16,185,129,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_14px_30px_-4px_rgba(20,184,166,0.55),inset_0_1px_0_rgba(255,255,255,0.8)] active:translate-y-0.5 active:scale-[0.99] active:shadow-[0_4px_12px_-2px_rgba(16,185,129,0.4)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:scale-100"
             >
               {isForgot ? <Mail className="w-5 h-5" /> : isReset ? <KeyRound className="w-5 h-5" /> : <LogIn className="w-5 h-5" />}
               {loading ? 'Please wait...' : isForgot ? 'Send Reset Link' : isReset ? 'Update Password' : isRegister ? 'Create Account' : 'Sign In'}
