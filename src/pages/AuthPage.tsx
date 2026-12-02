@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  MailCheck,
+  RefreshCw,
 } from 'lucide-react';
 import { useAuthContext } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabaseClient';
@@ -28,15 +30,41 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [pendingVerifyEmail, setPendingVerifyEmail] = useState<string | null>(null);
+  const [resending, setResending] = useState(false);
+  const [resendStatus, setResendStatus] = useState<string | null>(null);
 
   const isRegister = mode === 'register';
   const isForgot = mode === 'forgot-password';
   const isReset = mode === 'reset-password';
 
+  const handleResendVerification = async () => {
+    if (!pendingVerifyEmail) return;
+    setResending(true);
+    setResendStatus(null);
+
+    const { error: resendError } = await supabase.auth.resend({
+      type: 'signup',
+      email: pendingVerifyEmail,
+      options: {
+        emailRedirectTo: `${window.location.origin}/`,
+      },
+    });
+
+    setResending(false);
+
+    if (resendError) {
+      setResendStatus(resendError.message);
+    } else {
+      setResendStatus('Verification email sent again! Check your Inbox and Spam folder.');
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setInfo(null);
+    setResendStatus(null);
     setLoading(true);
 
     if (isForgot) {
@@ -44,7 +72,9 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
       if (result.error) {
         setError(result.error);
       } else {
-        setInfo('Password reset link sent! Check your email inbox (and spam folder) for a link to reset your password.');
+        setInfo(
+          'Password reset link sent! Check your email inbox (and spam folder) for a link to reset your password.'
+        );
       }
       setLoading(false);
       return;
@@ -84,29 +114,73 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
         setLoading(false);
         return;
       }
+
+      // Sign up with email confirmation redirect
+      const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/`,
+        },
+      });
+
+      setLoading(false);
+
+      if (signUpError) {
+        let msg = signUpError.message;
+        if (
+          msg.toLowerCase().includes('already registered') ||
+          msg.toLowerCase().includes('already been registered') ||
+          msg.toLowerCase().includes('user already exists')
+        ) {
+          msg =
+            'This email is already registered. Please sign in instead, or use "Forgot Password" if you forgot your password.';
+        }
+        setError(msg);
+        return;
+      }
+
+      // If email confirmation is enabled in Supabase, session will be null until verified
+      if (signUpData?.user && !signUpData?.session) {
+        setPendingVerifyEmail(email.trim());
+        return;
+      }
+
+      // If email confirmation is disabled in Supabase, user is already signed in
+      setTimeout(() => {
+        if (email.toLowerCase() === 'admin@axtrotrade.com') {
+          onNavigate('admin');
+        } else {
+          onNavigate('registration-form');
+        }
+      }, 400);
+      return;
     }
 
-    const result = isRegister ? await signUp(email, password) : await signIn(email, password);
+    // Login flow
+    const result = await signIn(email, password);
 
     if (result.error) {
-      // Translate common Supabase errors to user-friendly messages
       let msg = result.error;
-      if (msg.includes('already registered') || msg.includes('already been registered')) {
-        msg = 'This email is already registered. Please sign in instead, or use "Forgot Password" if you forgot your password.';
+      if (msg.toLowerCase().includes('email not confirmed')) {
+        msg =
+          'Your email is not confirmed yet. Please check your inbox (and spam folder) for the confirmation link.';
+        setPendingVerifyEmail(email.trim());
+      } else if (msg.includes('already registered') || msg.includes('already been registered')) {
+        msg =
+          'This email is already registered. Please sign in instead, or use "Forgot Password" if you forgot your password.';
       } else if (msg.includes('Invalid login credentials')) {
-        msg = 'Incorrect email or password. Please try again, or use "Forgot Password" if you forgot your password.';
+        msg =
+          'Incorrect email or password. Please try again, or use "Forgot Password" if you forgot your password.';
       }
       setError(msg);
       setLoading(false);
       return;
     }
 
-    // Small delay to let auth state propagate
     setTimeout(() => {
-      if (email.toLowerCase() === 'admin@AxtroTrade.com') {
+      if (email.toLowerCase() === 'admin@axtrotrade.com') {
         onNavigate('admin');
-      } else if (isRegister) {
-        onNavigate('registration-form');
       } else {
         onNavigate('dashboard');
       }
@@ -130,6 +204,62 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
   const showEmailField = !isReset;
   const showPasswordField = !isForgot;
   const showConfirmField = isRegister || isReset;
+
+  if (pendingVerifyEmail) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4 pt-20 pb-12">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-emerald-500/5 blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-cyan-500/5 blur-3xl" />
+        </div>
+
+        <div className="relative w-full max-w-md bg-slate-900/75 backdrop-blur-xl rounded-2xl border border-slate-800 p-8 text-center shadow-2xl">
+          <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto mb-5">
+            <MailCheck className="w-8 h-8 text-emerald-400" />
+          </div>
+
+          <h2 className="text-2xl font-bold text-white mb-2">Confirm Your Email</h2>
+          <p className="text-slate-400 text-sm leading-relaxed mb-4">
+            We sent a confirmation link to{' '}
+            <span className="text-emerald-400 font-semibold break-all">{pendingVerifyEmail}</span>.
+            Please open your email and click the confirmation link to activate your account.
+          </p>
+
+          <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 px-4 py-2.5 text-xs text-amber-300 mb-5">
+            Can&apos;t find the email? Check your <strong>Spam</strong> or <strong>Promotions</strong> folder.
+          </div>
+
+          {resendStatus && (
+            <p className="text-xs text-emerald-400 font-medium mb-4">{resendStatus}</p>
+          )}
+
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => {
+                setPendingVerifyEmail(null);
+                setResendStatus(null);
+                onNavigate('login');
+              }}
+              className="w-full py-3.5 rounded-xl bg-gradient-to-b from-emerald-300 via-emerald-400 to-teal-500 text-slate-950 font-extrabold tracking-tight hover:-translate-y-0.5 transition-all"
+            >
+              Go to Sign In
+            </button>
+
+            <button
+              type="button"
+              disabled={resending}
+              onClick={handleResendVerification}
+              className="w-full py-2.5 rounded-xl bg-slate-950/60 border border-slate-700 hover:border-slate-600 text-slate-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
+              {resending ? 'Sending confirmation email...' : 'Resend Confirmation Email'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4 pt-20 pb-12">
@@ -251,7 +381,11 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
                     aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                   >
-                    {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    {showConfirmPassword ? (
+                      <EyeOff className="w-5 h-5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
                   </button>
                 </div>
                 {confirmPassword.length > 0 && confirmPassword !== password && (
@@ -270,8 +404,22 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
               disabled={loading}
               className="w-full py-3.5 rounded-xl bg-gradient-to-b from-emerald-300 via-emerald-400 to-teal-500 text-slate-950 font-extrabold tracking-tight flex items-center justify-center gap-2 shadow-[0_8px_22px_-4px_rgba(16,185,129,0.45),inset_0_1px_0_rgba(255,255,255,0.65)] hover:-translate-y-1 hover:scale-[1.01] hover:shadow-[0_14px_30px_-4px_rgba(20,184,166,0.55),inset_0_1px_0_rgba(255,255,255,0.8)] active:translate-y-0.5 active:scale-[0.99] active:shadow-[0_4px_12px_-2px_rgba(16,185,129,0.4)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:scale-100"
             >
-              {isForgot ? <Mail className="w-5 h-5" /> : isReset ? <KeyRound className="w-5 h-5" /> : <LogIn className="w-5 h-5" />}
-              {loading ? 'Please wait...' : isForgot ? 'Send Reset Link' : isReset ? 'Update Password' : isRegister ? 'Create Account' : 'Sign In'}
+              {isForgot ? (
+                <Mail className="w-5 h-5" />
+              ) : isReset ? (
+                <KeyRound className="w-5 h-5" />
+              ) : (
+                <LogIn className="w-5 h-5" />
+              )}
+              {loading
+                ? 'Please wait...'
+                : isForgot
+                  ? 'Send Reset Link'
+                  : isReset
+                    ? 'Update Password'
+                    : isRegister
+                      ? 'Create Account'
+                      : 'Sign In'}
             </button>
           </form>
 
@@ -314,7 +462,7 @@ export default function AuthPage({ mode, onNavigate }: AuthPageProps) {
                 </>
               ) : (
                 <>
-                  Don't have an account?{' '}
+                  Don&apos;t have an account?{' '}
                   <button
                     onClick={() => onNavigate('register')}
                     className="text-emerald-400 hover:text-emerald-300 font-medium"
