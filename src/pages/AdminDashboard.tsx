@@ -30,6 +30,7 @@ import { supabase } from '@/lib/supabaseClient';
 import type { Profile, WithdrawRequest } from '@/lib/types';
 import LiveControlCard from '@/components/LiveControlCard';
 import { AdminSocialLinksManager } from '../components/AdminSocialLinksManager';
+import AdminNotificationManager from '@/components/AdminNotificationManager';
 
 interface AdminDashboardProps {
   onNavigate: (page: string) => void;
@@ -384,7 +385,11 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
         <div className="mb-8">
           <LiveControlCard />
         </div>
+        
 
+        <div className="mt-8">
+  <AdminNotificationManager />
+</div>
 
 
 
