@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import {
   TrendingUp,
   Activity,
@@ -28,25 +29,53 @@ import { BrokersSection } from '../components/BrokersSection';
 import LiveSection from '@/components/LiveSection';
 import { ConnectWithUsSection } from '../components/ConnectWithUsSection';
 
-
 interface LandingPageProps {
   onNavigate: (page: string) => void;
 }
 
 const TELEGRAM_LINK = 'https://t.me/Axtrotradeadmin';
 
-
 export default function LandingPage({ onNavigate }: LandingPageProps) {
-  
-  
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  }, []);
+
   return (
     <div className="bg-slate-950">
       {/* ==================================================== */}
       {/* HERO SECTION */}
       {/* ==================================================== */}
       <section className="relative pt-36 pb-24 overflow-hidden">
-        {/* Animated background */}
-        <div className="absolute inset-0 overflow-hidden">
+        {/* Background video & glows */}
+        <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
+          <video
+            ref={heroVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            onCanPlay={() => {
+              heroVideoRef.current?.play().catch(() => {});
+            }}
+            className="absolute inset-0 w-full h-full object-cover opacity-45"
+          >
+            <source src="/hero-bg.mp4" type="video/mp4" />
+          </video>
+
+          {/* Dark overlay so text and cards stay sharp */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/55 to-slate-950" />
+
           <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-3xl" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-emerald-600/5 blur-3xl" />
@@ -57,7 +86,7 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
 
         {/* Grid pattern */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
           style={{
             backgroundImage:
               'linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)',
@@ -65,7 +94,7 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
           }}
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Content */}
             <div className="text-center lg:text-left">
