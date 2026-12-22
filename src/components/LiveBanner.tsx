@@ -8,6 +8,7 @@ type LiveData = {
 };
 
 export default function LiveBanner() {
+  return null;
   const [live, setLive] = useState<LiveData | null>(null);
 
   useEffect(() => {
