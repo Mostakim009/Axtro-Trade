@@ -57,6 +57,7 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
       <section className="relative pt-36 pb-24 overflow-hidden">
         {/* Background video & glows */}
         <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
+          {/* Desktop video */}
           <video
             ref={heroVideoRef}
             autoPlay
@@ -68,9 +69,25 @@ export default function LandingPage({ onNavigate }: LandingPageProps) {
             onCanPlay={() => {
               heroVideoRef.current?.play().catch(() => {});
             }}
-            className="absolute inset-0 w-full h-full object-cover opacity-45"
+            className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-45"
           >
             <source src="/hero-bg.mp4" type="video/mp4" />
+          </video>
+
+          {/* Mobile video */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            disablePictureInPicture
+            onCanPlay={(e) => {
+              e.currentTarget.play().catch(() => {});
+            }}
+            className="block md:hidden absolute inset-0 w-full h-full object-cover opacity-45"
+          >
+            <source src="/hero-mobile.mp4" type="video/mp4" />
           </video>
 
           {/* Dark overlay so text and cards stay sharp */}
